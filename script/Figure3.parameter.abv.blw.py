@@ -42,7 +42,7 @@ bars_top_below = axes[0].bar(
     yerr=ses_top.loc["below"],
     facecolor="white",
     edgecolor="black",
-    label="Below 3700 feet"
+    label="Below 3700 ft"
 )
 
 bars_top_above = axes[0].bar(
@@ -52,13 +52,13 @@ bars_top_above = axes[0].bar(
     yerr=ses_top.loc["above"],
     facecolor="darkgray",
     edgecolor="black",
-    label="Above 3700 feet"
+    label="Above 3700 ft"
 )
 
 axes[0].set_xticks(x_top)
-axes[0].set_xticklabels(labels_top, fontsize=10, ha="center")
+axes[0].set_xticklabels(labels_top, fontsize=14, ha="center")
 axes[0].margins(x=0.03)
-axes[0].set_ylabel("Cover (%)")
+axes[0].set_ylabel("Cover (%)", fontsize=16)
 axes[0].legend(frameon=False)
 axes[0].set_ylim(0, 73)
 axes[0].set_yticks(np.arange(0, 71, 10))
@@ -96,8 +96,8 @@ bars_bot_above = axes[1].bar(
 )
 
 axes[1].set_xticks(x_bot)
-axes[1].set_xticklabels(labels_bot)
-axes[1].set_ylabel("Cover (%)")
+axes[1].set_xticklabels(labels_bot, fontsize=14)
+axes[1].set_ylabel("Cover (%)", fontsize=16)
 axes[1].set_ylim(0, 73)
 axes[1].set_yticks(np.arange(0, 71, 10))
 
@@ -177,12 +177,55 @@ add_sig_symbols(
     y_offset_pts=1
 )
 
-# ---------- Final formatting & save ----------
+from pathlib import Path
+from PIL import Image
+
+# Set tick label font sizes for all panels
+for ax in axes:
+    ax.tick_params(axis="x", labelsize=12)
+    ax.tick_params(axis="y", labelsize=12)
+
 plt.tight_layout()
 
-output_path = "F4_Cover_AbvBlw2.png"
-plt.savefig(output_path, dpi=300, bbox_inches="tight")
-print(f"Saved figure to: {output_path}")
+# Get the current figure
+fig = plt.gcf()
+
+# Save figures at both resolutions
+for dpi in [200, 600]:
+
+    output_path = Path(f"Figure3_AbvBlw_{dpi}dpi.png")
+
+    fig.savefig(
+        output_path,
+        dpi=dpi,
+        format="png",
+        facecolor="white",
+        transparent=False,
+        pil_kwargs={"compress_level": 6}
+    )
+
+    # Verify that the image saved correctly
+    with Image.open(output_path) as img:
+        img.load()
+        print(f"Saved figure to: {output_path}")
+        print(f"Image dimensions: {img.size}")
+        print(f"Image resolution: {img.info.get('dpi')}")
+        print(f"File size: {output_path.stat().st_size / 1e6:.2f} MB")
+        print("Image successfully decoded.\n")
+
+plt.close(fig)
+
+# ---------- Final formatting & save ----------
+#plt.tight_layout()
+
+#output_path = "Figure3_AbvBlw.png"
+#plt.savefig(output_path, dpi=600, bbox_inches="tight")
+#print(f"Saved figure to: {output_path}")
+
+
+#output_path = "Figure3_AbvBlw_preview.png"
+#plt.savefig(output_path, dpi=200, bbox_inches="tight")
+#print(f"Saved figure to: {output_path}")
 
 # =========================================================
 # Create table of mean values for all bars
@@ -191,12 +234,12 @@ print(f"Saved figure to: {output_path}")
 # Top panel table: make metrics the rows, ab groups the columns
 table_top = means_top.T.copy()
 table_top.index = labels_top
-table_top.columns = ["Below 3700 feet", "Above 3700 feet"]
+table_top.columns = ["Below 3700 ft", "Above 3700 ft"]
 
 # Bottom panel table
 table_bot = means_bot.T.copy()
 table_bot.index = labels_bot
-table_bot.columns = ["Below 3700 feet", "Above 3700 feet"]
+table_bot.columns = ["Below 3700 ft", "Above 3700 ft"]
 
 # Combine into one table with a category label
 mean_table = pd.concat(
@@ -206,7 +249,7 @@ mean_table = pd.concat(
 )
 
 # Save to CSV
-table_output_path = "F4_Cover_AbvBlw.png"
+table_output_path = "Figure3_AbvBlw.png"
 mean_table.to_csv(table_output_path)
 
 print(f"Saved mean values table to: {table_output_path}")

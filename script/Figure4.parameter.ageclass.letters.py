@@ -193,7 +193,7 @@ axes[2].errorbar(
 )
 
 axes[2].set_ylabel("Cover (%)", fontsize=14)
-axes[2].set_xlabel("Landscape age", fontsize=14)
+axes[2].set_xlabel("Landscape age (years)", fontsize=14)
 
 # Replace last tick label
 axes[2].set_xticks(x)
@@ -228,10 +228,15 @@ add_label_at_errorbar(axes[2], x, woody_m, woody_se, x_value=50, text="bc",  whe
 # -----------------------------
 # Save
 # -----------------------------
+# Set tick label font sizes for all panels
+for ax in axes:
+    ax.tick_params(axis="x", labelsize=12)
+    ax.tick_params(axis="y", labelsize=12)
+
 plt.tight_layout()
 
-output_path = "F5_ageclass_parameter.png"
-plt.savefig(output_path, dpi=300, bbox_inches="tight")
+output_path = "Figure4_ageclass_parameter.png"
+plt.savefig(output_path, dpi=600, bbox_inches="tight")
 print(f"Saved figure to: {output_path}")
 
 plt.show()

@@ -152,8 +152,8 @@ add_label_at_errorbar(ax_br, x, wetland_m, wetland_se, x_value=50, text="y", whe
 
 plt.tight_layout()
 
-output_path = "F7.5_wetland_conserve_2x2.png"
-plt.savefig(output_path, dpi=300, bbox_inches="tight")
+output_path = "Figure6_richness_wetland_conserve.png"
+plt.savefig(output_path, dpi=600, bbox_inches="tight")
 print(f"Saved figure to: {output_path}")
 
 plt.show()

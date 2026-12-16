@@ -153,8 +153,8 @@ for i, a in enumerate(age_classes):
         bar_patches[(g, a)] = cont.patches[j]
 
 ax1.set_xticks(x)
-ax1.set_xticklabels(["Forb", "Grass", "Shrub", "Tree", "All plants", "SBC"], fontsize=13)
-ax1.set_ylabel("Cover (%)", fontsize=14)
+ax1.set_xticklabels(["Forb", "Grass", "Shrub", "Tree", "All plants", "SBC"], fontsize=16)
+ax1.set_ylabel("Cover (%)", fontsize=16)
 #ax1.set_xlabel("Functional Group")
 ax1.set_ylim(0, max(1, (means.values + ses.values).max() * 1.10))
 ax1.grid(axis="y", alpha=0.35)
@@ -193,8 +193,8 @@ for (g, a), txt in sig.items():
 # ------------------- BOTTOM plot -------------------
 pivot.plot(kind="bar", stacked=True, color=colors, ax=ax2)
 
-ax2.set_xlabel("Landscape age", fontsize=14)
-ax2.set_ylabel("Proportion of cover", fontsize=14)
+ax2.set_xlabel("Landscape age (years)", fontsize=16)
+ax2.set_ylabel("Proportion of cover", fontsize=16)
 # Set ticks based on pivot index
 ax2.set_xticks(range(len(pivot.index)))
 
@@ -222,10 +222,22 @@ ax2.legend(
     handletextpad=0.6,
 )
 
+# ============================================================
+# AXIS TICK LABEL FONT SIZES
+# ============================================================
+
+# Top panel
+ax1.tick_params(axis="x", labelsize=14)
+ax1.tick_params(axis="y", labelsize=14)
+
+# Bottom panel
+ax2.tick_params(axis="x", labelsize=14)
+ax2.tick_params(axis="y", labelsize=14)
+
 plt.tight_layout()
 
-output_path = "F6_Fgroup_2panel.png"
-plt.savefig(output_path, dpi=300, bbox_inches="tight")
+output_path = "Figure5_Fgroup_2panel.png"
+plt.savefig(output_path, dpi=600, bbox_inches="tight")
 print(f"Saved figure to: {output_path}")
 
 plt.show()
