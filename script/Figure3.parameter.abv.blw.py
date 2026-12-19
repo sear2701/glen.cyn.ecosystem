@@ -42,7 +42,7 @@ bars_top_below = axes[0].bar(
     yerr=ses_top.loc["below"],
     facecolor="white",
     edgecolor="black",
-    label="Below 3700 ft"
+    label="Below full pool"
 )
 
 bars_top_above = axes[0].bar(
@@ -52,7 +52,7 @@ bars_top_above = axes[0].bar(
     yerr=ses_top.loc["above"],
     facecolor="darkgray",
     edgecolor="black",
-    label="Above 3700 ft"
+    label="Above full pool"
 )
 
 axes[0].set_xticks(x_top)
@@ -234,12 +234,12 @@ plt.close(fig)
 # Top panel table: make metrics the rows, ab groups the columns
 table_top = means_top.T.copy()
 table_top.index = labels_top
-table_top.columns = ["Below 3700 ft", "Above 3700 ft"]
+table_top.columns = ["Below full pool", "Above full pool"]
 
 # Bottom panel table
 table_bot = means_bot.T.copy()
 table_bot.index = labels_bot
-table_bot.columns = ["Below 3700 ft", "Above 3700 ft"]
+table_bot.columns = ["Below full pool", "Above full pool"]
 
 # Combine into one table with a category label
 mean_table = pd.concat(
