@@ -68,7 +68,7 @@ axes[0].set_yticks(np.arange(0, 71, 10))
 # BOTTOM PANEL — Functional groups
 # =========================================================
 metrics_bot = ["forb", "grass", "shrub", "tree", "crust"]
-labels_bot = ["Forb", "Grass", "Shrub", "Tree", "Soil biologic crust"]
+labels_bot = ["Forb", "Grass", "Shrub", "Tree", "SBC"]
 
 grouped_bot = df.groupby("ab")[metrics_bot]
 means_bot = grouped_bot.mean().reindex(["below", "above"])
@@ -100,9 +100,6 @@ axes[1].set_xticklabels(labels_bot, fontsize=14)
 axes[1].set_ylabel("Cover (%)", fontsize=16)
 axes[1].set_ylim(0, 73)
 axes[1].set_yticks(np.arange(0, 71, 10))
-
-# Remove right-side y-axis ticks and labels
-axes[1].tick_params(right=False, labelright=False)
 
 # =========================================================
 # Add significance symbols (*, **)
@@ -181,9 +178,20 @@ from pathlib import Path
 from PIL import Image
 
 # Set tick label font sizes for all panels
+#for ax in axes:
+#    ax.tick_params(axis="x", labelsize=14)
+#    ax.tick_params(axis="y", labelsize=14)
+
+# Set tick label font sizes and tick marks for both panels
 for ax in axes:
-    ax.tick_params(axis="x", labelsize=12)
-    ax.tick_params(axis="y", labelsize=12)
+    ax.tick_params(axis="x", labelsize=14)
+    ax.tick_params(axis="y", which="major",
+                   labelsize=14,
+                   left=True, labelleft=True,
+                   right=True, labelright=False,
+                   direction="out")
+
+plt.tight_layout()
 
 plt.tight_layout()
 

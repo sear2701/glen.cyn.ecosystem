@@ -228,10 +228,16 @@ add_label_at_errorbar(axes[2], x, woody_m, woody_se, x_value=50, text="bc",  whe
 # -----------------------------
 # Save
 # -----------------------------
-# Set tick label font sizes for all panels
+# Set tick label font sizes and tick marks for all three panels
 for ax in axes:
     ax.tick_params(axis="x", labelsize=12)
-    ax.tick_params(axis="y", labelsize=12)
+    ax.tick_params(axis="y", which="major",
+                   labelsize=12,
+                   left=True, labelleft=True,
+                   right=True, labelright=False,
+                   direction="out")
+
+plt.tight_layout()
 
 plt.tight_layout()
 
