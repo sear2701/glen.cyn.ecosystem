@@ -127,12 +127,14 @@ add_label_at_errorbar(ax_tl, x, nnrich_m, nnrich_se, x_value=40, text="b", where
 ax_bl.errorbar(x, herbrich_m, yerr=herbrich_se, capsize=0, **line_kw, **marker1, label="Herbaceous")
 ax_bl.errorbar(x, woody_m, yerr=woody_se, capsize=0, **line_kw, **marker2, label="Woody")
 ax_bl.set_ylabel("Richness", fontsize=14)
-ax_bl.set_xlabel("Landscape age", fontsize=14)
+ax_bl.set_xlabel("Landscape age (years)", fontsize=14)
 ax_bl.legend(loc="upper right", frameon=True)
 
 # TOP RIGHT — conserve2 only
 ax_tr.errorbar(x, conserve_m, yerr=conserve_se, capsize=0, **line_kw, **marker1)
-ax_tr.set_ylabel("Indexed value", fontsize=14)
+ax_tr.set_ylabel("C-value", fontsize=14)
+ax_tr.set_yticks(range(0, 6))
+ax_tr.set_ylim(0, 5)
 
 add_label_at_errorbar(ax_tr, x, conserve_m, conserve_se, x_value=1,  text="a", where="above")
 add_label_at_errorbar(ax_tr, x, conserve_m, conserve_se, x_value=4,  text="b", where="above")
@@ -143,12 +145,24 @@ add_label_at_errorbar(ax_tr, x, conserve_m, conserve_se, x_value=50, text="b", w
 
 # BOTTOM RIGHT — wetland2 only
 ax_br.errorbar(x, wetland_m, yerr=wetland_se, capsize=0, **line_kw, **marker1)
-ax_br.set_ylabel("Indexed value", fontsize=14)
-ax_br.set_xlabel("Landscape age", fontsize=14)
+ax_br.set_ylabel("Wetland Index", fontsize=14)
+ax_br.set_xlabel("Landscape age (years)", fontsize=14)
+ax_br.set_yticks(range(0, 6))
+ax_br.set_ylim(0, 5)
 
-add_label_at_errorbar(ax_br, x, wetland_m, wetland_se, x_value=1,  text="x", where="above")
-add_label_at_errorbar(ax_br, x, wetland_m, wetland_se, x_value=4,  text="y", where="below")
-add_label_at_errorbar(ax_br, x, wetland_m, wetland_se, x_value=50, text="y", where="below")
+#add_label_at_errorbar(ax_br, x, wetland_m, wetland_se, x_value=1,  text="x", where="above")
+#add_label_at_errorbar(ax_br, x, wetland_m, wetland_se, x_value=4,  text="y", where="below")
+#add_label_at_errorbar(ax_br, x, wetland_m, wetland_se, x_value=50, text="y", where="below")
+
+# Change x-axis tick label from 50 to >50
+ax_br.set_xticks(x)
+ax_br.set_xticklabels([">50" if age == 50 else f"{age:g}" for age in x])
+
+# Add unlabeled major ticks to the right y-axis of all four subpanels
+for ax in axes.flat:
+    ax.tick_params(axis="y", which="major",
+                   right=True, labelright=False,
+                   direction="out")
 
 plt.tight_layout()
 
@@ -186,13 +200,13 @@ ax_bot.errorbar(
     capsize=0, **line_kw, **marker1
 )
 ax_bot.set_ylabel("Wetland index", fontsize=14)
-ax_bot.set_xlabel("Landscape age", fontsize=14)
+ax_bot.set_xlabel("Landscape age (years)", fontsize=14)
 ax_bot.set_xticks(x)
 ax_bot.set_xticklabels(["1", "2", "4", "6", "12", "25", "40", ">50"])
 
-add_label_at_errorbar(ax_bot, x, wetland_m, wetland_se, x_value=1,  text="x", where="above")
-add_label_at_errorbar(ax_bot, x, wetland_m, wetland_se, x_value=4,  text="y", where="below")
-add_label_at_errorbar(ax_bot, x, wetland_m, wetland_se, x_value=50, text="y", where="below")
+#add_label_at_errorbar(ax_bot, x, wetland_m, wetland_se, x_value=1,  text="x", where="above")
+#add_label_at_errorbar(ax_bot, x, wetland_m, wetland_se, x_value=4,  text="y", where="below")
+#add_label_at_errorbar(ax_bot, x, wetland_m, wetland_se, x_value=50, text="y", where="below")
 
 plt.tight_layout()
 

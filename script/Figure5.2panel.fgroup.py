@@ -121,12 +121,12 @@ sig = {
     ("tree", 50): "b",
 
     # D) Crust
-    ("crust", 1): "a",   # value may be 0; still place label
-    ("crust", 2): "ac",
-    ("crust", 12): "b",
-    ("crust", 25): "b",
-    ("crust", 40): "bc",
-    ("crust", 50): "b",
+  #  ("crust", 1): "a",   # value may be 0; still place label
+   # ("crust", 2): "ac",
+    #("crust", 12): "b",
+    #("crust", 25): "b",
+    #("crust", 40): "bc",
+    #("crust", 50): "b",
 }
 
 # Build a lookup of where each ageclassn sits in age_classes
@@ -157,7 +157,7 @@ ax1.set_xticklabels(["Forb", "Grass", "Shrub", "Tree", "All plants", "SBC"], fon
 ax1.set_ylabel("Cover (%)", fontsize=16)
 #ax1.set_xlabel("Functional Group")
 ax1.set_ylim(0, max(1, (means.values + ses.values).max() * 1.10))
-ax1.grid(axis="y", alpha=0.35)
+ax1.grid(False)
 
 # ✅ Top legend back inside the top panel (as in your original)
 ax1.legend(title="Landscape age", loc="upper right", frameon=True)
@@ -223,17 +223,17 @@ ax2.legend(
 )
 
 # ============================================================
-# AXIS TICK LABEL FONT SIZES
+# AXIS TICK LABEL FONT SIZES AND TICK MARKS
 # ============================================================
 
-# Top panel
-ax1.tick_params(axis="x", labelsize=14)
-ax1.tick_params(axis="y", labelsize=14)
-
-# Bottom panel
-ax2.tick_params(axis="x", labelsize=14)
-ax2.tick_params(axis="y", labelsize=14)
-
+# Both panels
+for ax in (ax1, ax2):
+    ax.tick_params(axis="x", labelsize=14)
+    ax.tick_params(axis="y", which="major",
+                   labelsize=14,
+                   left=True, labelleft=True,
+                   right=True, labelright=False,
+                   direction="out")
 plt.tight_layout()
 
 output_path = "Figure5_Fgroup_2panel.png"
